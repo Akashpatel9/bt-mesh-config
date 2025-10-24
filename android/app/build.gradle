@@ -116,4 +116,15 @@ dependencies {
     } else {
         implementation jscFlavor
     }
+
+    // Mesh library
+    implementation project(':mesh')
+    
+    // Nordic BLE dependencies
+    implementation 'no.nordicsemi.android:log:2.3.0'
+    implementation 'no.nordicsemi.android.support.v18:scanner:1.6.0'
+    implementation 'no.nordicsemi.android:ble:2.6.1'
 }
+
+// Link vector icons fonts
+apply from: file("../../node_modules/react-native-vector-icons/fonts.gradle")
