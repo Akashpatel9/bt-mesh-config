@@ -22,6 +22,7 @@ interface ScannedDevice {
   uuid: string;
   name: string;
   rssi: number;
+  address?: string;
 }
 
 export default function ScannerScreen() {
@@ -146,17 +147,25 @@ export default function ScannerScreen() {
   const handleDeviceSelect = async (device: ScannedDevice) => {
     Alert.alert(
       'Provision Device',
-      `Do you want to provision ${device.name}?`,
+      `Connect and provision ${device.name}?`,
       [
         { text: 'Cancel', style: 'cancel' },
         {
           text: 'Provision',
           onPress: async () => {
             try {
-              await MeshManager.startProvisioning(device.uuid);
+              // Show loading
+              Alert.alert('Connecting', 'Connecting to device...');
+              
+              // Connect and provision
+              const result = await MeshManager.connectAndProvisionDevice(
+                device.address || device.uuid,
+                device.name
+              );
+              
               Alert.alert(
-                'Success',
-                'Device provisioning started',
+                'Provisioning',
+                result.status || 'Device provisioning started. Note: Full BLE connection implementation needed.',
                 [
                   {
                     text: 'OK',
@@ -165,7 +174,7 @@ export default function ScannerScreen() {
                 ]
               );
             } catch (error) {
-              Alert.alert('Error', 'Failed to start provisioning');
+              Alert.alert('Error', 'Failed to provision device: ' + error);
             }
           },
         },

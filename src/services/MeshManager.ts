@@ -53,6 +53,10 @@ class MeshManager {
     return await MeshProvisioning.scanForUnprovisionedDevices();
   }
 
+  async connectAndProvisionDevice(deviceAddress: string, deviceName: string): Promise<any> {
+    return await MeshProvisioning.connectAndProvisionDevice(deviceAddress, deviceName);
+  }
+
   async identifyNode(deviceUuid: string): Promise<boolean> {
     return await MeshProvisioning.identifyNode(deviceUuid);
   }
